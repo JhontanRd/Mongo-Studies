@@ -23,5 +23,12 @@ namespace AulaMongo.Controllers
 
             return Ok("Product created successfully");
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProducts()
+        {
+            var products = await _productService.GetProductsAsync();
+            return Ok(products);
+        }
     }
 }

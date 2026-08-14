@@ -28,5 +28,10 @@ namespace AulaMongo.Services
             // Here you would typically save the product to a database
             await _productRepository.CreateProductAsync(p);
         }
+
+        public async Task<IEnumerable<Product>> GetProductsAsync()
+        {
+            return await _productRepository.GetProductsAsync();
+        }
     }
 }

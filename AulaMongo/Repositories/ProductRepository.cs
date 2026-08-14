@@ -17,5 +17,10 @@ namespace AulaMongo.Repositories
         {
             await _products.InsertOneAsync(product);
         }
+
+        public async Task<IEnumerable<Product>> GetProductsAsync()
+        {
+            return await _products.Find(_ => true).ToListAsync();
+        }
     }
 }
