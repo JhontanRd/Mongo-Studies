@@ -1,6 +1,7 @@
 
 using AulaMongo.Repositories;
 using AulaMongo.Services;
+using Minio;
 using MongoDB.Driver;
 
 namespace AulaMongo
@@ -24,8 +25,19 @@ namespace AulaMongo
                 return new MongoClient(connectionString);
             });
 
+            builder.Services.AddMinio(cfg =>
+            {
+                cfg.WithEndpoint(builder.Configuration.GetSection("MinIOConnection")["Endpoint"]);
+                cfg.WithCredentials(builder.Configuration.GetSection("MinIOConnection")["User"], builder.Configuration.GetSection("MinIOConnection")["Password"]);
+                cfg.WithSSL(builder.Configuration.GetSection("MinIOConnection").GetValue<bool>("SSL"));
+            });
+
+
             builder.Services.AddSingleton<ProductRepository>();
             builder.Services.AddSingleton<ProductService>();
+            builder.Services.AddSingleton<ClientRepository>();
+            builder.Services.AddSingleton<ClientService>();
+
 
 
             builder.Services.AddControllers();

@@ -29,9 +29,41 @@ namespace AulaMongo.Services
             await _productRepository.CreateProductAsync(p);
         }
 
+        public async Task CreateManyProductsAsync(IEnumerable<ProductReq> products)
+        {
+            var productEntities = products.Select(p => new Product
+            {
+                Id = ObjectId.GenerateNewId().ToString(),
+                Name = p.Name,
+                Price = p.Price
+            });
+            await _productRepository.CreateManyProductsAsync(productEntities);
+        }
+
         public async Task<IEnumerable<Product>> GetProductsAsync()
         {
             return await _productRepository.GetProductsAsync();
+        }
+
+        public async Task<Product> GetProductByIdAsync(string id)
+        {
+            return await _productRepository.GetProductByIdAsync(id);
+        }
+
+        public async Task UpdateProductAsync(string id, ProductReq updatedProduct)
+        {
+            Product p = new Product
+            {
+                Id = id,
+                Name = updatedProduct.Name,
+                Price = updatedProduct.Price
+            };
+            await _productRepository.UpdateProductAsync(id, p);
+        }
+
+        public async Task DeleteProductAsync(string id)
+        {
+            await _productRepository.DeleteProductAsync(id);
         }
     }
 }
